@@ -1,0 +1,28 @@
+name: Test Public Webhook
+
+on:
+  workflow_dispatch: # GitHub Actions tab se manually run karne ke liye
+  # Automatic schedule chalane ke liye neeche ki 2 lines uncomment karein (daily 09:00 UTC / 2:30 PM IST)
+  # schedule:
+  #   - cron: "0 9 * * *"
+
+jobs:
+  send-webhook:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install requests
+        run: pip install requests
+
+      - name: Send test JSON to webhook
+        env:
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+        run: python send_webhook.py
